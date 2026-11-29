@@ -1,0 +1,465 @@
+/* ===== End olami: qora obsidian, binafsha kristallar, yumshoq pushti yorug‘lik ===== */
+:root{--obsidian:#0b0712;--panel:#1a1024e6;--panel-line:#5d3a78;--crystal:#a35cff;--pink:#ffb6ec;--text:#f6eefc;--muted:#cdb9dc}
+html{background:var(--obsidian);scroll-behavior:auto}
+body{background:radial-gradient(ellipse at 18% 8%,#3a1a5a 0,transparent 55%),radial-gradient(ellipse at 85% 70%,#4a1f63 0,transparent 55%),linear-gradient(180deg,#160c22,#0b0712 60%,#1a0d28) fixed,var(--obsidian);color:var(--text)}
+#end3d{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;z-index:-1;display:block;pointer-events:none;opacity:0;transition:opacity .9s ease}
+.webgl-on #end3d{opacity:1}
+.webgl-on body:before{display:none}
+.no-webgl #end3d{display:none}
+a:focus-visible,button:focus-visible{outline-color:var(--pink)}
+
+/* Sarlavha */
+body>header{position:relative;z-index:2}
+.wordmark{text-shadow:0 0 18px #c06bff88}
+nav a{color:#e3cff0;text-shadow:0 1px 8px #000}
+nav a[aria-current]{color:var(--pink)}
+
+/* Banner: asl rasm to‘liq, hech qayeri kesilmaydi */
+.channel-cover{background:linear-gradient(120deg,#2a1638f0,#140b1eee 70%);border-color:#7a4a9c;box-shadow:0 18px 60px #05020bcc,0 0 40px #a35cff22}
+.channel-cover .cover-image{width:100%;height:auto;aspect-ratio:1337/210;object-fit:contain;background:#1a0f24}
+.label{color:var(--pink)}
+.btn,button{background:#26163a;border-color:#7b52a0;color:var(--text)}
+.primary{background:linear-gradient(135deg,#ffc4f0,#d39bff);color:#21102e;border-color:#f1b8ff}
+
+/* O‘qilishi uchun matn soyasi */
+.row h2,.catalog-head h1,.catalog-head .label,#status{text-shadow:0 2px 14px #000,0 0 2px #000}
+.catalog-head{padding:28px 20px;border-radius:18px;background:linear-gradient(90deg,#120a1cd9,#120a1c66 70%,transparent)}
+
+/* Kartalar */
+.catalog .card{background:var(--panel);border:1px solid var(--panel-line);border-radius:14px;overflow:hidden;transform:perspective(850px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .22s ease-out,box-shadow .25s,border-color .25s,scale .14s ease-out;will-change:transform;box-shadow:0 10px 30px #05020b99;animation:none}
+.catalog .card:hover{transform:perspective(850px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:0 18px 40px #05020bcc,0 0 22px #b06bff44;border-color:#b583e0}
+.catalog .card:active{transform:perspective(850px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.catalog .card img{background:linear-gradient(135deg,#2c1840,#150c20)}
+.catalog .card strong{color:var(--text)}
+.js .card.pending{opacity:0;translate:0 18px}
+.card.shown{animation:card-rise .6s cubic-bezier(.2,.8,.25,1) var(--delay,0ms) backwards}
+@keyframes card-rise{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+.card.pressed{animation:card-press .26s ease-out}
+@keyframes card-press{0%{scale:1}35%{scale:.955;filter:brightness(1.18)}100%{scale:1}}
+.card::after{background:#2a1439e6;border-color:#ffc8f080}
+
+/* Haqida bo‘limi */
+.about{background:linear-gradient(125deg,#2b1640ee,#150c20e6 75%);border-color:#6d4592}
+
+/* Footer: barcha sahifalarda Instagram va Telegram */
+body>footer{margin-top:28px;margin-bottom:24px;padding:20px clamp(14px,3vw,28px);border:1px solid #5d3a7899;border-radius:18px;background:#120a1ccc;box-shadow:0 0 50px #a35cff1f}
+.socials a{background:#1d1129;border-color:#6d4592}
+.ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);border-radius:10px}
+.tg{background:radial-gradient(circle at 30% 25%,#5fd0ff,#229ed9 55%,#1b86c2);border-radius:50%}
+.tg svg{width:62%;transform:translateX(-4%)}
+
+/* Video pleyer va profil */
+.player,.studio{background:linear-gradient(145deg,#2a1838,#120a1c);border-color:#8f5cbf}
+.studio{width:min(380px,92vw)}
+.studio .stage{height:min(440px,70dvh);background:radial-gradient(ellipse at 50% 72%,#7a3f9a 0,#2b1640 52%,#140b1e)}
+.studio .stage:before{display:none}
+.stage .skin3d{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage.has3d .figure{display:none}
+.stage .figure{bottom:calc(50% - 112px)}
+
+@media(max-width:700px){
+ .channel-cover{border-radius:14px}
+ .cover-tools{padding:14px}
+ body>footer{border-radius:14px}
+}
+@media(max-width:400px){
+ .catalog{grid-template-columns:1fr}
+ header nav{gap:10px}
+ nav a{font-size:.8rem}
+ .socials a{padding:8px 10px}
+}
+
+
+
+/* ===== Ender Qizcha Stream Room (ranglar suratdan: halqa chiroqning moviy nuri va monitor binafshasi) ===== */
+:root{--ring:#36d3ff;--monitor:#b04dff}
+.stream-room{margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);grid-template-areas:"copy photo" "btn photo";grid-template-rows:1fr auto;column-gap:clamp(24px,5vw,72px);row-gap:20px;align-items:end;padding:clamp(22px,4vw,48px);border-radius:24px;border:1px solid #5b3a86;background:radial-gradient(ellipse at 88% 18%,#36d3ff22,transparent 55%),radial-gradient(ellipse at 70% 90%,#b04dff33,transparent 60%),linear-gradient(135deg,#1c0f2cf0,#0f0818ee);box-shadow:0 20px 60px #05020bcc}
+.room-copy{grid-area:copy;align-self:end}
+.room-copy h2{font-size:clamp(2.2rem,5vw,4.2rem);line-height:.98;letter-spacing:-.05em;margin:10px 0 14px;background:linear-gradient(100deg,#fff 10%,#9fe9ff 45%,#e3a6ff 85%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.room-copy p{color:var(--muted);max-width:32ch}
+.room-btn{grid-area:btn;justify-self:start;align-self:start;background:linear-gradient(135deg,#7fe3ff,#c98bff);border-color:#b9ecff;box-shadow:0 0 24px #36d3ff55,0 0 36px #b04dff44}
+.room-photo{grid-area:photo;margin:0;position:relative;aspect-ratio:3/4;border-radius:20px}
+.room-photo:before{content:'';position:absolute;inset:-14px;border-radius:30px;background:conic-gradient(from 210deg,#36d3ff,#7a5cff,#b04dff,#e14bff,#36d3ff);filter:blur(26px);opacity:.55;z-index:0;animation:room-glow 6s ease-in-out infinite alternate}
+.room-photo img{position:relative;z-index:1;display:block;width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;border-radius:20px;border:1px solid #9fe9ff66;box-shadow:0 0 0 1px #b04dff55,0 18px 50px #000b}
+@keyframes room-glow{from{opacity:.4;transform:scale(.98)}to{opacity:.7;transform:scale(1.02)}}
+.js .stream-room .room-copy,.js .stream-room .room-photo,.js .stream-room .room-btn{opacity:0;translate:0 20px}
+.stream-room.in .room-copy{animation:room-rise .7s cubic-bezier(.2,.8,.25,1) both}
+.stream-room.in .room-btn{animation:room-rise .7s cubic-bezier(.2,.8,.25,1) .12s both}
+.stream-room.in .room-photo{animation:room-rise .8s cubic-bezier(.2,.8,.25,1) .26s both}
+@keyframes room-rise{from{opacity:0;translate:0 20px}to{opacity:1;translate:0 0}}
+@media(max-width:760px){.stream-room{grid-template-columns:1fr;grid-template-areas:"copy" "photo" "btn";grid-template-rows:auto;margin-top:40px;padding:20px;border-radius:18px}.room-photo{max-width:440px;width:100%;justify-self:center}.room-btn{justify-self:stretch;justify-content:center}}
+
+/* ===== Kartalar: sezilarli 3D hover ===== */
+.catalog .card{transition:transform .45s cubic-bezier(.2,.8,.25,1),box-shadow .35s,border-color .35s,scale .14s ease-out}
+.catalog .card img{transition:transform .5s cubic-bezier(.2,.8,.25,1),filter .4s}
+.catalog .card.hovering{transition:transform .12s ease-out,box-shadow .35s,border-color .35s,scale .14s ease-out}
+.catalog .card::after{opacity:.6;transition:opacity .3s,transform .3s,box-shadow .3s,background .3s;z-index:2}
+@media(hover:hover){
+ .catalog .card:hover img{transform:scale(1.07);filter:saturate(1.15) brightness(1.06)}
+ .catalog .card:hover::after{opacity:1;transform:scale(1.12);background:#b04dffee;box-shadow:0 0 22px #e3a6ffaa}
+ .catalog .card:hover{box-shadow:0 24px 50px #05020bdd,0 0 28px #b06bff55}
+}
+
+/* ===== Video ochilishi: muqova karta joyidan pleyerga kengayadi ===== */
+.player{width:min(900px,calc(100vw - 16px));max-width:none;max-height:calc(100dvh - 16px);overflow:auto;transition:background-color .2s,border-color .2s,box-shadow .2s}
+.player[open]{animation:none}
+.player[open]::backdrop{animation:dim .3s ease both}
+@keyframes dim{from{background:#0a051000}to{background:#0a0510e0}}
+.player>header{position:sticky;top:0;z-index:4;background:#24163a}
+.player>*:not(.fly){transition:opacity .2s ease}
+.player.opening{background:transparent;border-color:transparent;box-shadow:none}
+.player.opening>*:not(.fly){opacity:0}
+#screen{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+#screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player .fly{position:fixed;margin:0;object-fit:cover;border-radius:14px;z-index:6;pointer-events:none;box-shadow:0 20px 60px #000c}
+#screen .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;pointer-events:none;transition:opacity .4s ease}
+#screen .cover.gone{opacity:0}
+@media(max-width:700px){.player{width:calc(100vw - 12px)}.player>header{padding:10px 12px}.player #close{min-width:84px}}
+
+/* ===== Bannerdagi tugmalar ===== */
+.cover-tools .actions{gap:14px;margin-top:12px}
+.cover-tools .hero-btn{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:9px 22px 9px 9px;border-radius:16px;font-family:inherit;font-weight:800;font-size:1.02rem;line-height:1.15;letter-spacing:.01em;overflow:hidden;isolation:isolate;transition:transform .22s cubic-bezier(.2,.8,.25,1),box-shadow .3s,border-color .3s,filter .3s}
+.hero-btn span{display:grid;gap:2px;text-align:left}
+.hero-btn small{font-family:inherit;font-weight:600;font-size:.72rem;line-height:1;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.hero-btn .ico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.hero-btn .ico svg{width:17px;height:17px;fill:currentColor;margin-left:2px}
+.hero-btn:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 35%,#ffffff55 50%,transparent 65%);transform:translateX(-130%);transition:transform .7s ease}
+.hero-btn:hover:after{transform:translateX(130%)}
+.hero-btn:hover{transform:translateY(-3px);filter:none}
+.hero-btn:active{transform:translateY(0) scale(.98)}
+.cover-tools .hero-btn.play{background:linear-gradient(135deg,#ff8fdc 0%,#c45cff 52%,#7c3cff 100%);color:#fff;border:1px solid #ffc6f2;text-shadow:0 1px 0 #5a1680;box-shadow:inset 0 2px 0 #ffffff70,inset 0 -4px 0 #3a0f6a55,0 10px 28px #b04dff66,0 0 0 4px #b04dff1f}
+.hero-btn.play .ico{background:#fff;color:#9a32e6;box-shadow:0 4px 12px #4a0f7a55,inset 0 -3px 0 #e6d2ff}
+.cover-tools .hero-btn.play:hover{box-shadow:inset 0 2px 0 #ffffff70,inset 0 -4px 0 #3a0f6a55,0 16px 38px #c45cff88,0 0 0 6px #ff8fdc2a}
+.cover-tools .hero-btn.live{background:linear-gradient(180deg,#2f1a46,#190d27);color:#fbeaff;border:1px solid #7b55a8;box-shadow:inset 0 1px 0 #ffffff22,inset 0 -4px 0 #00000055,0 8px 22px #05020b88}
+.hero-btn.live .ico{background:radial-gradient(circle,#ff3d7f33,#ff3d7f0d 70%);border:1px solid #ff6b9e55}
+.cover-tools .hero-btn.live:hover{border-color:#36d3ff;box-shadow:inset 0 1px 0 #ffffff22,inset 0 -4px 0 #00000055,0 12px 30px #36d3ff33,0 0 0 4px #36d3ff1a}
+.live-dot{display:block;width:12px;height:12px;border-radius:50%;background:#ff3d7f;box-shadow:0 0 10px #ff3d7f;animation:live-pulse 1.6s ease-out infinite}
+@keyframes live-pulse{0%{box-shadow:0 0 0 0 #ff3d7faa,0 0 10px #ff3d7f}70%{box-shadow:0 0 0 10px #ff3d7f00,0 0 10px #ff3d7f}100%{box-shadow:0 0 0 0 #ff3d7f00,0 0 10px #ff3d7f}}
+@media(max-width:480px){.cover-tools .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.cover-tools .hero-btn{padding:8px 10px 8px 8px;gap:9px;min-height:54px;font-size:.92rem}.hero-btn .ico{width:34px;height:34px}.hero-btn small{font-size:.62rem}}
+@media(max-width:400px){.hero-btn small{display:none}.cover-tools .hero-btn{min-height:52px}}
+
+/* ===== Navbar ===== */
+body>header{position:sticky;top:10px;z-index:30;margin-top:12px;min-height:66px;padding:8px 10px 8px 8px;gap:14px;border-radius:20px;background:linear-gradient(120deg,#22123acc,#120a1cd9 60%,#1a0e2ccc);border:1px solid #6d4592aa;-webkit-backdrop-filter:blur(14px) saturate(1.25);backdrop-filter:blur(14px) saturate(1.25);box-shadow:0 12px 34px #05020b99,inset 0 1px 0 #ffffff17;transition:background .3s,box-shadow .3s,border-color .3s}
+body>header:before{content:'';position:absolute;left:18px;right:18px;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,#36d3ff99,#c77dffcc,#ff8fdc99,transparent);pointer-events:none}
+body>header.scrolled{background:linear-gradient(120deg,#22123af2,#120a1cf5 60%,#1a0e2cf2);border-color:#8f5cbf;box-shadow:0 16px 40px #05020bcc,0 0 30px #a35cff26,inset 0 1px 0 #ffffff17}
+body>header .portrait{padding:2px;border-radius:15px;background:conic-gradient(from 200deg,#36d3ff,#b04dff,#ff8fdc,#36d3ff);box-shadow:0 0 18px #b04dff66;transition:transform .25s,box-shadow .25s}
+body>header .portrait:hover{transform:rotate(-4deg) scale(1.06);box-shadow:0 0 26px #ff8fdc88}
+body>header .portrait img{width:42px;height:42px;border-radius:13px;border:2px solid #120a1c;object-fit:cover}
+.wordmark{font-size:1.12rem;font-weight:900;letter-spacing:.02em;background:linear-gradient(100deg,#fff 20%,#f2c4ff 55%,#9fe9ff 90%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 12px #c06bff55)}
+body>header nav{display:flex;gap:6px;padding:4px;border-radius:15px;background:#0b0612aa;border:1px solid #ffffff10}
+body>header nav a{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 15px;border-radius:11px;color:#d9c6ea;font-weight:700;font-size:.93rem;text-shadow:none;border:1px solid transparent;transition:color .2s,background .25s,border-color .25s,box-shadow .25s,transform .2s}
+body>header nav a i{display:grid;place-items:center;width:18px;height:18px}
+body>header nav a svg{width:18px;height:18px;fill:currentColor}
+body>header nav a:hover{color:#fff;background:#ffffff0d;transform:translateY(-1px)}
+body>header nav a[aria-current]{color:#fff;background:linear-gradient(135deg,#ff8fdc40,#a855f740 60%,#36d3ff2e);border-color:#c77dff77;box-shadow:0 0 18px #b04dff38,inset 0 1px 0 #ffffff1f}
+body>header nav a[aria-current] i{color:#ffb6ec;filter:drop-shadow(0 0 6px #ff8fdc)}
+@media(max-width:700px){
+ body>header{position:relative;top:auto;flex-wrap:wrap;margin-top:8px;padding:8px;gap:10px;border-radius:16px}
+ body>header .portrait img{width:38px;height:38px}
+ body>header nav{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+ body>header nav a{justify-content:center;gap:6px;min-height:40px;padding:0 4px;font-size:.84rem}
+ body>header nav a i,body>header nav a svg{width:16px;height:16px}
+}
+body>header nav a span{white-space:nowrap}@media(max-width:400px){body>header nav a{font-size:.78rem;gap:4px;padding:0 2px}body>header nav a i,body>header nav a svg{width:14px;height:14px}}
+
+/* ===== Pleyer tugmalari ===== */
+.player>header{gap:16px;align-items:center}
+.player>footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+:is(.player,.ig-modal,.ig-embed-modal) .pbtn{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px 0 8px;border-radius:14px;font-family:inherit;font-weight:800;font-size:.95rem;line-height:1;color:#fff;text-decoration:none;cursor:pointer;overflow:hidden;isolation:isolate;transition:transform .2s cubic-bezier(.2,.8,.25,1),box-shadow .25s,border-color .25s,background .25s}
+:is(.player,.ig-modal,.ig-embed-modal) .pbtn i{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;transition:transform .3s,background .25s}
+:is(.player,.ig-modal,.ig-embed-modal) .pbtn svg{width:18px;height:18px}
+:is(.player,.ig-modal,.ig-embed-modal) .pbtn:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 35%,#ffffff40 50%,transparent 65%);transform:translateX(-130%);transition:transform .7s ease}
+:is(.player,.ig-modal,.ig-embed-modal) .pbtn:hover:after{transform:translateX(130%)}
+:is(.player,.ig-modal,.ig-embed-modal) .pbtn:hover{transform:translateY(-2px);filter:none}
+:is(.player,.ig-modal,.ig-embed-modal) .pbtn:active{transform:scale(.97)}
+:is(.player,.ig-modal,.ig-embed-modal) .close-btn{background:linear-gradient(180deg,#3a2052,#22122f);border:1px solid #8f5cbf;box-shadow:inset 0 1px 0 #ffffff22,inset 0 -3px 0 #00000055,0 6px 18px #05020b88}
+:is(.player,.ig-modal,.ig-embed-modal) .close-btn i{background:#ffffff14}
+:is(.player,.ig-modal,.ig-embed-modal) .close-btn svg{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round}
+:is(.player,.ig-modal,.ig-embed-modal) .close-btn:hover{border-color:#ff8fdc;box-shadow:inset 0 1px 0 #ffffff22,inset 0 -3px 0 #00000055,0 8px 24px #ff5fae44,0 0 0 4px #ff8fdc1f}
+:is(.player,.ig-modal,.ig-embed-modal) .close-btn:hover i{background:#ff5fae;transform:rotate(90deg)}
+:is(.player,.ig-modal,.ig-embed-modal) .yt-btn{padding-right:14px;background:linear-gradient(135deg,#ff3355,#d4145a 60%,#a3127a);border:1px solid #ff8aa0;box-shadow:inset 0 1px 0 #ffffff40,inset 0 -3px 0 #5a062e66,0 8px 22px #ff335544}
+:is(.player,.ig-modal,.ig-embed-modal) .yt-btn i{background:#fff}
+:is(.player,.ig-modal,.ig-embed-modal) .yt-btn svg{fill:#ff0033}
+:is(.player,.ig-modal,.ig-embed-modal) .yt-btn b{font-size:1rem;opacity:.85;transition:transform .25s}
+:is(.player,.ig-modal,.ig-embed-modal) .yt-btn:hover{box-shadow:inset 0 1px 0 #ffffff40,inset 0 -3px 0 #5a062e66,0 12px 30px #ff335577,0 0 0 4px #ff33551f}
+:is(.player,.ig-modal,.ig-embed-modal) .yt-btn:hover b{transform:translate(2px,-2px)}
+.esc-hint{color:#bfa6d3;font-size:.82rem}
+.esc-hint kbd{display:inline-block;padding:3px 7px;border-radius:6px;border:1px solid #6d4592;border-bottom-width:3px;background:#1d1129;color:#f3dcff;font:700 .75rem/1 monospace}
+@media(max-width:700px){:is(.player,.ig-modal,.ig-embed-modal) .pbtn{min-height:44px;padding:0 12px 0 6px;font-size:.88rem}:is(.player,.ig-modal,.ig-embed-modal) .pbtn i{width:30px;height:30px}:is(.player,.ig-modal,.ig-embed-modal) .close-btn span{display:none}.player #close.close-btn{min-width:0;width:46px;padding:0;justify-content:center}.esc-hint{display:none}.player>footer{justify-content:center}:is(.player,.ig-modal,.ig-embed-modal) .yt-btn{width:100%;justify-content:center}}
+
+/* ===== Footer: Instagram / Telegram — kursor kelganda o‘z rangida yonadi ===== */
+body>footer .socials a{position:relative;overflow:hidden;isolation:isolate;color:#f3e6ff;transition:transform .3s cubic-bezier(.2,.8,.25,1),border-color .35s,box-shadow .35s,color .3s}
+body>footer .socials a:before{content:'';position:absolute;inset:0;z-index:-1;opacity:0;transform:scale(1.15);transition:opacity .4s ease,transform .6s cubic-bezier(.2,.8,.25,1)}
+body>footer .socials a:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 35%,#ffffff55 50%,transparent 65%);transform:translateX(-130%);transition:transform .8s ease}
+body>footer .socials a i{transition:transform .45s cubic-bezier(.3,1.6,.5,1),box-shadow .35s}
+body>footer .socials a small{transition:color .3s}
+body>footer .socials a[href*="instagram"]:before{background:linear-gradient(120deg,#feda75,#fa7e1e 25%,#d62976 50%,#962fbf 75%,#4f5bd5);background-size:220% 220%;animation:brand-flow 4s ease infinite}
+body>footer .socials a[href*="t.me"]:before{background:linear-gradient(120deg,#5fd0ff,#229ed9 45%,#1877c9);background-size:220% 220%;animation:brand-flow 4s ease infinite}
+body>footer .socials a:hover,body>footer .socials a:focus-visible{color:#fff;transform:translateY(-4px)}
+body>footer .socials a:hover:before,body>footer .socials a:focus-visible:before{opacity:1;transform:scale(1)}
+body>footer .socials a:hover:after{transform:translateX(130%)}
+body>footer .socials a:hover small{color:#ffffffde}
+body>footer .socials a:hover i{transform:rotate(-8deg) scale(1.06)}
+body>footer .socials a[href*="instagram"]:hover{border-color:#ffb36b;box-shadow:0 12px 30px #d6297666,0 0 0 4px #fa7e1e22}
+body>footer .socials a[href*="instagram"]:hover i{box-shadow:0 0 0 2px #fff,0 6px 16px #0005}
+body>footer .socials a[href*="t.me"]:hover{border-color:#7fdcff;box-shadow:0 12px 30px #229ed966,0 0 0 4px #5fd0ff22}
+body>footer .socials a[href*="t.me"]:hover i{box-shadow:0 0 0 2px #fff,0 6px 16px #0005}
+body>footer .socials a:active{transform:translateY(-1px) scale(.98)}
+@keyframes brand-flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+/* ===== “Kanalni YouTube’da ochish” — small caps tugma ===== */
+.catalog-head .channel-link,.ig-profile .channel-link,.ig-setup .channel-link{position:relative;display:inline-flex;align-items:center;gap:12px;margin-top:14px;min-height:48px;padding:0 18px 0 8px;border-radius:999px;color:#fde9ff;text-decoration:none;font-variant-caps:all-small-caps;font-weight:800;font-size:1.12rem;letter-spacing:.12em;line-height:1;background:linear-gradient(180deg,#2c1842e6,#170c24e6);border:1px solid #7b55a8;box-shadow:inset 0 1px 0 #ffffff1f,0 8px 24px #05020b99;overflow:hidden;isolation:isolate;transition:transform .25s cubic-bezier(.2,.8,.25,1),border-color .3s,box-shadow .3s,color .3s}
+.channel-link i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 3px 10px #0006;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.channel-link svg{width:19px;height:19px;fill:#ff0033}
+.channel-link b{font-variant-caps:normal;font-size:1rem;opacity:.8;transition:transform .25s}
+.channel-link:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,#ff3355,#d4145a 55%,#a3127a);opacity:0;transition:opacity .35s}
+.channel-link:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 35%,#ffffff45 50%,transparent 65%);transform:translateX(-130%);transition:transform .8s ease}
+.channel-link:hover{transform:translateY(-3px);color:#fff;border-color:#ff8aa0;box-shadow:inset 0 1px 0 #ffffff33,0 12px 30px #ff335555,0 0 0 4px #ff33551c}
+.channel-link:hover:before{opacity:1}
+.channel-link:hover:after{transform:translateX(130%)}
+.channel-link:hover i{transform:scale(1.08) rotate(-6deg)}
+.channel-link:hover b{transform:translate(2px,-2px)}
+@media(max-width:400px){.catalog-head .channel-link,.ig-profile .channel-link{font-size:1rem;letter-spacing:.08em;gap:9px;padding-right:14px}}
+.channel-link span{white-space:nowrap}@media(max-width:400px){.catalog-head .channel-link,.ig-profile .channel-link{font-size:.9rem;letter-spacing:.05em;gap:8px;padding:0 12px 0 6px}.channel-link i{width:30px;height:30px}}
+
+/* ===== Navbar: 4 ta havola ===== */
+
+@media(max-width:440px){body>header nav a{flex-direction:column;gap:3px;min-height:48px;font-size:.7rem;padding:4px 2px}body>header nav a i,body>header nav a svg{width:16px;height:16px}}
+
+/* ===== Instagram sahifasi ===== */
+.ig-profile{margin-top:34px;display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,6vw,72px);align-items:center;padding:clamp(20px,4vw,40px) clamp(18px,5vw,60px);border-radius:24px;border:1px solid #6d4592;background:radial-gradient(ellipse at 10% 0%,#d6297622,transparent 55%),radial-gradient(ellipse at 90% 100%,#4f5bd522,transparent 55%),linear-gradient(135deg,#1d1030f0,#100818ee);box-shadow:0 20px 60px #05020bcc}
+.ig-avatar{width:clamp(92px,16vw,168px);aspect-ratio:1;border-radius:50%;padding:4px;background:conic-gradient(from 200deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);box-shadow:0 0 34px #d6297655;animation:ig-ring 8s linear infinite}
+.ig-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid #120a1c;display:block}
+@keyframes ig-ring{to{filter:hue-rotate(40deg)}}
+.ig-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ig-top h1{font-size:clamp(1.4rem,3vw,2rem);font-weight:800;letter-spacing:-.01em;margin:0;display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+.verified{width:22px;height:22px;flex:none}
+.ig-top .channel-link{margin-top:0}
+.ig-open:hover{border-color:#ff8fb6;box-shadow:inset 0 1px 0 #ffffff33,0 12px 30px #d6297655,0 0 0 4px #d629761c}
+.ig-open:before{background:linear-gradient(120deg,#feda75,#fa7e1e 25%,#d62976 50%,#962fbf 75%,#4f5bd5)!important}
+.ig-open i{background:linear-gradient(135deg,#feda75,#d62976 55%,#4f5bd5)}
+.ig-open svg{fill:#fff!important;color:#fff;width:18px!important;height:18px!important}
+.ig-stats{list-style:none;padding:0;margin:20px 0 14px;display:flex;gap:clamp(18px,4vw,44px)}
+.ig-stats li{display:flex;gap:6px;align-items:baseline;position:relative}
+.ig-stats b{font-size:1.3rem;font-weight:900;color:#fff;display:inline-block}
+.ig-stats span{color:var(--muted)}
+.ig-name{font-weight:800;margin:0 0 4px}
+.ig-bio{white-space:pre-line;color:#e8d8f4;margin:0;max-width:60ch}
+.ig-live{display:flex;align-items:center;gap:8px;margin:12px 0 0;color:#ffb6d9;font-size:.85rem}
+.ig-live .live-dot{width:9px;height:9px}
+.bumped{animation:ig-bump .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes ig-bump{0%{transform:scale(1)}40%{transform:scale(1.25);color:#ff8fdc}100%{transform:scale(1)}}
+.ig-plus{position:absolute;left:0;top:-14px;font:800 .8rem/1 inherit;font-family:inherit;color:#ff5fae;pointer-events:none;animation:ig-plus 1.4s ease-out forwards}
+@keyframes ig-plus{from{opacity:0;transform:translateY(6px)}20%{opacity:1}to{opacity:0;transform:translateY(-18px)}}
+.ig-tabs{display:flex;justify-content:center;gap:6px;margin:30px auto 18px;padding:5px;width:max-content;max-width:100%;border-radius:16px;background:#0b0612cc;border:1px solid #ffffff14}
+.ig-tabs button{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border-radius:12px;background:transparent;border:1px solid transparent;color:#cdb9dc;font-weight:800;letter-spacing:.08em;font-variant-caps:all-small-caps;font-size:1.05rem}
+.ig-tabs svg{width:17px;height:17px;fill:currentColor}
+.ig-tabs button:hover{color:#fff;background:#ffffff0d;transform:none}
+.ig-tabs button[aria-selected=true]{color:#fff;background:linear-gradient(135deg,#d6297640,#962fbf40 55%,#4f5bd533);border-color:#ff8fb677;box-shadow:0 0 18px #d629762e}
+.ig-status{text-align:center;color:#dbc3d8;min-height:1.2em}
+.ig-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ig-tile{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;border-radius:6px;background:linear-gradient(135deg,#2c1840,#150c20);isolation:isolate;transition:scale .14s}
+.ig-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.8,.25,1),filter .4s}
+.ig-tile .ig-kind{position:absolute;top:8px;right:8px;width:22px;height:22px;filter:drop-shadow(0 1px 3px #000a);z-index:2}
+.ig-tile .ig-kind svg{width:100%;height:100%}
+.ig-over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:22px;background:linear-gradient(180deg,#120a1c33,#120a1caa);opacity:0;transition:opacity .25s;color:#fff;font-weight:900;font-size:1.05rem}
+.ig-o{display:inline-flex;align-items:center;gap:7px}
+.ig-o svg{width:22px;height:22px;fill:#fff;filter:drop-shadow(0 2px 4px #0008)}
+@media(hover:hover){.ig-tile:hover .ig-over{opacity:1}.ig-tile:hover img{transform:scale(1.06);filter:saturate(1.15)}}
+.ig-tile.pressed{animation:card-press .26s ease-out}
+.ig-tile.liked .ig-over{animation:ig-flash 1.6s ease}
+@keyframes ig-flash{0%,100%{opacity:0}20%,70%{opacity:1}}
+.js .ig-tile:not(.skeleton){opacity:0;translate:0 18px}
+.ig-tile.in{animation:room-rise .55s cubic-bezier(.2,.8,.25,1) var(--d,0ms) both}
+.ig-tile.skeleton{background:linear-gradient(100deg,#1d1030 30%,#2e1a46 50%,#1d1030 70%);background-size:300% 100%;animation:ig-skel 1.4s linear infinite}
+@keyframes ig-skel{to{background-position:-150% 0}}
+.ig-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px}
+.ig-setup{grid-column:1/-1;padding:clamp(20px,4vw,40px);border-radius:20px;border:1px dashed #9b6bd0;background:#160c22e6;max-width:760px;margin:0 auto}
+.ig-setup h2{font-size:1.6rem;margin-bottom:8px}
+.ig-setup p{color:#e2d0ef}
+.ig-setup ol{margin:16px 0 20px;padding-left:22px;color:#d8c4e8;display:grid;gap:8px}
+/* Post oynasi */
+.ig-modal{width:min(1100px,calc(100vw - 24px));max-width:none;height:min(780px,calc(100dvh - 24px));max-height:none;padding:0;border:1px solid #8f5cbf;border-radius:18px;background:#120a1c;color:#fff;overflow:visible;box-shadow:0 30px 100px #080410cc}
+.ig-modal[open]{animation:ig-pop .32s cubic-bezier(.2,.8,.25,1)}
+@keyframes ig-pop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.ig-modal::backdrop{background:#0a0510e0}
+.ig-modal[open]::backdrop{animation:dim .3s ease both}
+.ig-modal .ig-close{position:absolute;top:-14px;right:-14px;z-index:5;width:46px;min-height:46px;padding:0;justify-content:center;border-radius:50%}
+.ig-post{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr);height:100%;border-radius:18px;overflow:hidden}
+.ig-media{position:relative;background:#000;display:grid;place-items:center;min-height:0}
+.ig-media video,.ig-media img{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.ig-nav{position:absolute;top:50%;translate:0 -50%;width:40px;height:40px;padding:0;border-radius:50%;background:#ffffffe6;color:#120a1c;font-size:1.6rem;line-height:1;border:0;box-shadow:0 4px 14px #0007}
+.ig-nav.prev{left:12px}.ig-nav.next{right:12px}
+.ig-nav:hover{transform:none;filter:none;background:#fff}
+.ig-dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:5px}
+.ig-dots i{width:7px;height:7px;border-radius:50%;background:#ffffff70}.ig-dots i.on{background:#fff}
+.ig-side{display:flex;flex-direction:column;min-height:0;background:linear-gradient(180deg,#1b0f2a,#120a1c)}
+.ig-side-head{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid #ffffff14}
+.ig-side-head .verified{width:16px;height:16px;vertical-align:-2px;margin-left:4px}
+.ig-side-head small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+.ig-mini{width:42px;height:42px;border-radius:50%;object-fit:cover;padding:2px;background:conic-gradient(#feda75,#d62976,#4f5bd5,#feda75)}
+.ig-thread{flex:1;overflow:auto;padding:14px 18px;display:grid;align-content:start;gap:16px;overscroll-behavior:contain}
+.ig-c{display:grid;grid-template-columns:34px 1fr;gap:10px}
+.ig-c.caption{padding-bottom:14px;border-bottom:1px solid #ffffff10}
+.ig-c-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:.85rem;background:hsl(var(--h) 60% 38%);color:#fff}
+.ig-c-body p{margin:0;line-height:1.45;overflow-wrap:anywhere;color:#f1e6fa}
+.ig-c-user{font-weight:800;color:#fff;margin-right:2px}
+.ig-c-user:hover{text-decoration:underline}
+.ig-c-body small{display:block;margin-top:4px;color:#a993bd;font-size:.78rem}
+.ig-replies{margin-top:6px;padding:0;min-height:28px;background:none;border:0;color:#bfa6d3;font-weight:700;font-size:.8rem}
+.ig-replies:before{content:'';display:inline-block;width:24px;height:1px;background:#bfa6d3;vertical-align:middle;margin-right:8px}
+.ig-replies:hover{color:#fff;transform:none;filter:none}
+.ig-reply-box{display:grid;gap:12px;margin-top:10px}
+.ig-c.reply{grid-template-columns:28px 1fr}.ig-c.reply .ig-c-av{width:28px;height:28px;font-size:.75rem}
+.ig-nocomments{color:var(--muted);text-align:center;padding:20px 0}
+.ig-actions{padding:14px 18px;border-top:1px solid #ffffff14;display:grid;gap:12px}
+.ig-counts{display:flex;gap:18px;flex-wrap:wrap}
+.ig-count{display:inline-flex;align-items:center;gap:7px;position:relative}
+.ig-count svg{width:24px;height:24px;fill:#fff}
+.ig-count.like svg{fill:#ff3d6e;filter:drop-shadow(0 0 8px #ff3d6e88)}
+.ig-count b{font-size:1.05rem}
+.ig-count em{font-style:normal;color:var(--muted);font-size:.85rem}
+.ig-btn{justify-content:center;background:linear-gradient(120deg,#feda75,#fa7e1e 22%,#d62976 50%,#962fbf 78%,#4f5bd5)!important;border-color:#ffb36b!important}
+.ig-btn i{background:#ffffff26!important}.ig-btn svg{fill:#fff!important}
+@media(max-width:860px){
+ .ig-modal{height:calc(100dvh - 16px);width:calc(100vw - 12px);border-radius:14px}
+ .ig-post{grid-template-columns:1fr;grid-template-rows:minmax(0,52%) minmax(0,1fr);border-radius:14px}
+ .ig-modal .ig-close{top:8px;right:8px}
+}
+@media(max-width:600px){
+ .ig-profile{grid-template-columns:1fr;justify-items:center;text-align:center;margin-top:20px}
+ .ig-top{justify-content:center}
+ .ig-stats{justify-content:center;gap:14px}
+ .ig-stats li{flex-direction:column;align-items:center;gap:0}
+ .ig-live{justify-content:center}
+ .ig-grid{gap:3px}
+ .ig-tile{border-radius:3px}
+ .ig-tabs button{padding:0 12px;font-size:.95rem}
+ .ig-over{gap:12px;font-size:.85rem}
+}
+
+.ig-side-head,.ig-actions{width:auto;margin:0;min-height:0}
+.ig-side-head{justify-content:flex-start}
+.ig-actions{display:grid;border-top:1px solid #ffffff14}
+.ig-actions .ig-btn{width:100%}
+.ig-modal .ig-close i{background:transparent}
+@media(max-width:600px){.ig-top{flex-direction:column;gap:12px}}
+.ig-media{overflow:hidden}.ig-media>video,.ig-media>img{position:absolute;inset:0;width:100%;height:100%}
+
+/* ===== Instagram: havolalar, storylar, rasmiy pleyer kartalari ===== */
+.ig-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0 0}
+.ig-links a{display:inline-flex;align-items:center;gap:6px;color:#9fd8ff;font-weight:700;font-size:.92rem}
+.ig-links a:hover{color:#fff;text-decoration:underline}
+.ig-links svg{width:16px;height:16px}
+@media(max-width:600px){.ig-links{justify-content:center}}
+.ig-stories{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:26px auto 0}
+.ig-ring{display:grid;justify-items:center;gap:7px;background:none;border:0;padding:0;color:#e8d8f4;font-weight:700;font-size:.8rem;cursor:pointer;min-height:auto}
+.ig-ring:hover{transform:translateY(-3px);filter:none}
+.ig-ring-img{width:78px;height:78px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);box-shadow:0 0 22px #d6297655;animation:ig-ring 6s linear infinite}
+.ig-ring-img img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #120a1c;display:block}
+.ig-ring small{font-size:.78rem;color:#e8d8f4}
+.ig-grid.embeds{grid-template-columns:repeat(auto-fill,minmax(min(326px,100%),1fr));gap:18px;align-items:start}
+.ig-embed-card{position:relative;border-radius:16px;padding:8px;background:linear-gradient(135deg,#d6297633,#962fbf33 50%,#4f5bd533);border:1px solid #8f5cbf77;box-shadow:0 14px 40px #05020bbb;transition:transform .3s cubic-bezier(.2,.8,.25,1),box-shadow .3s}
+.ig-embed-card:hover{transform:translateY(-4px);box-shadow:0 20px 50px #05020bdd,0 0 28px #d629763a}
+.ig-embed-card .instagram-media,.ig-embed-card iframe{margin:0!important;min-width:0!important;width:100%!important;max-width:100%!important;border-radius:12px!important;border:0!important;box-shadow:none!important}
+.ig-embed-card blockquote.instagram-media{background:#1a0e27;min-height:420px;display:grid;place-items:center}
+.ig-embed-fallback{display:grid;justify-items:center;gap:10px;color:#e8d8f4;font-weight:700}
+.ig-embed-fallback i{width:46px;height:46px;opacity:.8}
+.ig-embed-fallback svg{width:100%;height:100%}
+.ig-status span{display:inline-block;padding:8px 14px;border-radius:12px;background:#1d1129cc;border:1px solid #6d459277;font-size:.88rem}
+/* Story ko‘ruvchi */
+.ig-story{width:min(420px,100vw);height:min(760px,100dvh);max-width:none;max-height:none;padding:0;border:0;border-radius:18px;background:#000;color:#fff;overflow:hidden}
+.ig-story::backdrop{background:#05020bf0}
+.ig-story[open]{animation:ig-pop .3s cubic-bezier(.2,.8,.25,1)}
+.ig-story-bars{position:absolute;top:10px;left:10px;right:10px;z-index:3;display:flex;gap:4px}
+.ig-story-bars i{flex:1;height:3px;border-radius:2px;background:#ffffff4d;overflow:hidden}
+.ig-story-bars b{display:block;height:100%;background:#fff}
+.ig-story-head{position:absolute;top:20px;left:0;right:0;z-index:3;width:auto;margin:0;min-height:0;display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:8px 12px;background:none;border:0}
+.ig-story-head img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.ig-story-head small{color:#ffffffb3}
+.ig-story-x{margin-left:auto;width:40px;height:40px;min-height:0;padding:0;border-radius:50%;background:#0006;border:0;font-size:1.1rem}
+.ig-story-media{position:absolute;inset:0;display:grid;place-items:center}
+.ig-story-media img,.ig-story-media video{width:100%;height:100%;object-fit:contain}
+.ig-story-tap{position:absolute;top:80px;bottom:0;width:35%;z-index:2;background:none;border:0;min-height:0;padding:0}
+.ig-story-tap:hover{transform:none;filter:none}
+.ig-story-tap.prev{left:0}.ig-story-tap.next{right:0}
+@media(max-width:600px){.ig-story{border-radius:0}.ig-ring-img{width:68px;height:68px}}
+
+/* ===== Stream Room videosi ===== */
+.room-media{aspect-ratio:9/16;max-height:min(620px,calc(100vh - 150px));justify-self:end;width:auto;height:auto}
+.room-media .room-video{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:cover;border-radius:20px;border:1px solid #9fe9ff66;background:#0b0712;box-shadow:0 0 0 1px #b04dff55,0 18px 50px #000b}
+.room-sound{position:absolute;z-index:2;right:14px;bottom:14px;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;background:#0b0712b3;border:1px solid #ffffff40;color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 6px 18px #0008}
+.room-sound svg{width:22px;height:22px}
+.room-sound .on,.room-sound[aria-pressed=true] .off{display:none}
+.room-sound[aria-pressed=true] .on{display:block}
+.room-sound[aria-pressed=true]{background:linear-gradient(135deg,#36d3ff,#b04dff);border-color:#cfefff}
+.room-sound:hover{transform:scale(1.08)}
+.room-live{position:absolute;z-index:2;left:14px;top:14px;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:#0b0712b3;border:1px solid #ffffff30;font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.room-live .live-dot{width:9px;height:9px}
+@media(max-width:760px){.room-media{justify-self:center;width:min(100%,380px);max-height:none}}
+
+/* ===== Instagram rasmiy pleyer kartalari: chiroyli ramka va hover ===== */
+.ig-grid.embeds{gap:22px}
+.ig-embed-card{position:relative;padding:10px;border-radius:20px;background:linear-gradient(#170c24,#170c24) padding-box,linear-gradient(135deg,#feda7566,#d6297688 35%,#962fbf88 65%,#4f5bd566) border-box;border:1.5px solid transparent;box-shadow:0 14px 40px #05020bbb;transition:transform .35s cubic-bezier(.2,.8,.25,1),box-shadow .35s,background .35s;isolation:isolate}
+.ig-embed-card:before{content:'';position:absolute;inset:-2px;z-index:-1;border-radius:22px;background:conic-gradient(from var(--a,0deg),#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);filter:blur(18px);opacity:0;transition:opacity .4s}
+.ig-embed-card:hover{transform:translateY(-6px);box-shadow:0 26px 60px #05020bdd}
+.ig-embed-card:hover:before{opacity:.55;animation:ig-spin 4s linear infinite}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes ig-spin{to{--a:360deg}}
+.ig-embed-frame{position:relative;border-radius:14px;overflow:hidden;background:#fff}
+.ig-embed-card .instagram-media,.ig-embed-card iframe{margin:0!important;min-width:0!important;width:100%!important;max-width:100%!important;border-radius:0!important;border:0!important;box-shadow:none!important;display:block}
+.ig-embed-card blockquote.instagram-media{background:#1a0e27;min-height:480px;display:grid;place-items:center}
+.ig-shield{position:absolute;left:0;right:0;z-index:3;background:transparent;border:0;padding:0;margin:0;min-height:0;border-radius:0;cursor:pointer}
+.ig-shield:hover{transform:none;filter:none}
+.ig-shield.top{top:0;height:64px}
+.ig-shield.bottom{bottom:0;height:206px}
+.ig-shield:focus-visible{outline:3px solid #ff8fdc;outline-offset:-3px}
+.ig-badge{position:absolute;z-index:4;top:20px;right:20px;display:inline-flex;align-items:center;gap:6px;padding:6px 11px 6px 8px;border-radius:999px;background:linear-gradient(135deg,#d62976,#962fbf);color:#fff;font-weight:800;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 6px 16px #0007;opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .3s;pointer-events:none}
+.ig-badge i{width:16px;height:16px}.ig-badge svg{width:100%;height:100%}
+.ig-embed-card:hover .ig-badge{opacity:1;transform:none}
+.ig-expand{position:absolute;z-index:4;right:20px;bottom:20px;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#d62976,#962fbf 60%,#4f5bd5);border:1px solid #ffffff66;color:#fff;box-shadow:0 8px 20px #0008;opacity:0;transform:scale(.8);transition:opacity .3s,transform .3s}
+.ig-expand svg{width:20px;height:20px}
+.ig-embed-card:hover .ig-expand,.ig-expand:focus-visible{opacity:1;transform:none}
+.ig-expand:hover{transform:scale(1.1)!important}
+@media(hover:none){.ig-badge,.ig-expand{opacity:1;transform:none}}
+.ig-embed-modal{width:min(520px,calc(100vw - 16px));max-width:none;max-height:calc(100dvh - 16px);padding:0;border:0;background:transparent;overflow:visible}
+.ig-embed-modal::backdrop{background:#0a0510e8}
+.ig-embed-modal[open]{animation:ig-pop .3s cubic-bezier(.2,.8,.25,1)}
+.ig-embed-modal .ig-embed-slot{max-height:calc(100dvh - 16px);overflow:auto;border-radius:20px}
+.ig-embed-modal .ig-embed-card{transform:none}
+.ig-embed-modal .ig-embed-card:hover{transform:none}
+.ig-embed-x{position:absolute;z-index:6;top:-12px;right:-12px;width:46px;min-height:46px;padding:0!important;justify-content:center;border-radius:50%!important}
+.ig-embed-x i{background:transparent!important}
+@media(max-width:600px){.ig-embed-x{top:6px;right:6px}}
+.ig-status:empty{display:none}
+/* Katta post oynasi: aylantirish chiziqlarisiz, ekranga sig‘adigan o‘lcham */
+.ig-embed-modal{width:min(460px,calc(100vw - 16px),calc((100dvh - 290px) * .8));min-width:min(300px,calc(100vw - 16px));overflow:visible;scrollbar-width:none}
+.ig-embed-modal::-webkit-scrollbar{display:none}
+.ig-embed-modal .ig-embed-slot{max-height:none;overflow:visible;border-radius:22px}
+.ig-embed-modal .ig-embed-card{padding:8px;box-shadow:0 30px 90px #000c,0 0 40px #d629763a}
+.ig-embed-modal .ig-embed-card:before{opacity:.5;animation:ig-spin 5s linear infinite}
+.ig-embed-modal .ig-badge,.ig-embed-modal .ig-expand{display:none}
+.ig-embed-modal .ig-embed-frame{overflow:hidden}
+.ig-embed-x{top:-18px;right:-18px}
+
+/* ===== Steam havolasi ===== */
+.steam{display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#2a6a9a,#1b2838 60%,#0e1621);border-radius:50%;box-shadow:inset 0 0 0 1px #66c0f455}
+.steam svg{width:72%}
+body>footer .socials a[href*="steamcommunity"]:before{background:linear-gradient(120deg,#0e1621,#1b2838 35%,#2a475e 65%,#66c0f4);background-size:220% 220%;animation:brand-flow 4s ease infinite}
+body>footer .socials a[href*="steamcommunity"]:hover{border-color:#66c0f4;box-shadow:0 12px 30px #66c0f455,0 0 0 4px #66c0f41f}
+body>footer .socials a[href*="steamcommunity"]:hover i{box-shadow:0 0 0 2px #fff,0 6px 16px #0005}
+@media(max-width:700px){body>footer .socials{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}body>footer .socials a[href*="steamcommunity"]{grid-column:1/-1;justify-content:center}}
+
+/* ===== Stream Room videosi: jonli animatsiya ===== */
+@property --room-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.room-media{animation:room-float 6s ease-in-out infinite;transform-style:preserve-3d}
+.stream-room.in .room-media{animation:room-rise .8s cubic-bezier(.2,.8,.25,1) .26s both,room-float 6s ease-in-out 1.1s infinite}
+@keyframes room-float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-10px) rotate(.6deg)}}
+.room-media:before{background:conic-gradient(from var(--room-a),#36d3ff,#7a5cff,#b04dff,#e14bff,#36d3ff)!important;animation:room-spin 5s linear infinite!important;opacity:.7!important;filter:blur(24px)!important}
+@keyframes room-spin{to{--room-a:360deg}}
+.room-media:after{content:'';position:absolute;inset:0;z-index:2;border-radius:20px;pointer-events:none;background:linear-gradient(115deg,transparent 40%,#ffffff2e 50%,transparent 60%);background-size:250% 100%;animation:room-shine 4.5s ease-in-out infinite;mix-blend-mode:screen}
+@keyframes room-shine{0%,60%{background-position:150% 0}100%{background-position:-60% 0}}
+.room-media .room-video{animation:room-breathe 8s ease-in-out infinite}
+@keyframes room-breathe{0%,100%{filter:saturate(1.05) brightness(1)}50%{filter:saturate(1.25) brightness(1.08)}}
+.room-live{animation:live-glow 2s ease-in-out infinite}
+@keyframes live-glow{0%,100%{box-shadow:0 0 0 0 #ff3d7f00}50%{box-shadow:0 0 18px 2px #ff3d7f55}}
