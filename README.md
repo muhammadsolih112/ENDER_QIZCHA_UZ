@@ -49,3 +49,9 @@ Instagram rasmiy API’si like bosganlar, obunachilar va repost qilganlar **ro�
 5. Serverni qayta ishga tushiring: `Ctrl+C`, keyin `npm run dev`.
 
 Token 60 kun amal qiladi; server uni har kuni avtomatik yangilaydi va `.env` ga yozib qo‘yadi. `.env` faylini hech kimga yubormang va internetga joylamang.
+
+## Vercel'ga joylash
+Loyihada Vite yo‘q — sayt `dist/server/index.js` serveri orqali ishlaydi. `vercel.json` va `api/index.js` shuning uchun qo‘shilgan:
+- `vercel.json` Vercel'ga framework yo‘qligini aytadi va barcha so‘rovlarni `api/index.js` funksiyasiga yo‘naltiradi.
+- Saytni o‘zgartirsangiz, avval `python build.py` ni ishga tushiring, keyin `git add .`, `git commit`, `git push`.
+- Vercel loyiha sozlamalarida **Framework Preset** “Other” bo‘lishi kerak (vercel.json buni o‘zi belgilaydi).
