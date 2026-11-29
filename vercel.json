@@ -1,13 +1,19 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "echo O'rnatiladigan paket yo'q",
-  "buildCommand": "echo Sayt allaqachon yig'ilgan: dist/server/index.js",
+  "installCommand": "echo install skip",
+  "buildCommand": "echo build ok",
   "outputDirectory": "public",
   "functions": {
-    "api/index.js": { "includeFiles": "dist/**", "maxDuration": 15 }
+    "api/index.js": {
+      "includeFiles": "dist/**",
+      "maxDuration": 15
+    }
   },
   "rewrites": [
-    { "source": "/(.*)", "destination": "/api?__p=/$1" }
+    {
+      "source": "/(.*)",
+      "destination": "/api?__p=/$1"
+    }
   ]
 }
