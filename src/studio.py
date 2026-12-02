@@ -30,7 +30,7 @@ def part(name,x,y,w,h,d):
   faces+=f'<i style="width:{fw}px;height:{fh}px;left:{(w-fw)/2}px;top:{(h-fh)/2}px;transform:{transform};background-image:url(data:image/png;base64,{texture(name,f,fw,fh)})"></i>'
  return f'<span class="part {name}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px">{faces}</span>'
 model=''.join(part(*p) for p in [('head',28,0,56,56,56),('torso',28,56,56,84,28),('armWave',28-arm_width*7,56,arm_width*7,84,28),('armRest',84,56,arm_width*7,84,28),('legL',28,140,28,84,28),('legR',56,140,28,84,28)])
-studio='<dialog class="studio" aria-label="Ender Qizchaning 3D skini"><button class="studio-close" aria-label="Yopish">×</button><div class="stage" data-arm="'+str(arm_width)+'"><div class="figure" aria-hidden="true">'+model+'</div></div></dialog>'
-profile='<button class="portrait" aria-label="Ender Qizchaning 3D profilini ochish"><img src="/avatar.jpg" alt="">'
+studio='<dialog class="studio" aria-label="Enderning 3D skini"><button class="studio-close" aria-label="Yopish">×</button><div class="stage" data-arm="'+str(arm_width)+'"><div class="figure" aria-hidden="true">'+model+'</div></div></dialog>'
+profile='<button class="portrait" aria-label="Enderning 3D profilini ochish"><img src="/avatar.jpg" alt="">'
 def enhance(html):
- return html.replace('https://www.thebestteam.uz/','https://discord.gg/B4z5tBdns').replace('<a class="brand" href="/"><img src="/avatar.jpg" alt=""> ENDER QIZCHA</a>',profile+'</button><a class="wordmark" href="/">ENDER QIZCHA</a>').replace('<img src="/avatar.jpg" alt="Ender Qizchaning YouTube profil rasmi">',profile+'<small>3D profil</small></button>').replace('<dialog class="player"',studio+'<dialog class="player"').replace('Yopish ×','Yopish')
+ return html.replace('https://www.thebestteam.uz/','https://discord.gg/B4z5tBdns').replace('<a class="brand" href="/"><img src="/avatar.jpg" alt=""> ENDER</a>',profile+'</button><a class="wordmark" href="/">ENDER</a>').replace('<img src="/avatar.jpg" alt="Enderning YouTube profil rasmi">',profile+'<small>3D profil</small></button>').replace('<dialog class="player"',studio+'<dialog class="player"').replace('Yopish ×','Yopish')

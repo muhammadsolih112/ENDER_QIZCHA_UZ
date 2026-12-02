@@ -71,7 +71,7 @@ body>footer{margin-top:28px;margin-bottom:24px;padding:20px clamp(14px,3vw,28px)
 
 
 
-/* ===== Ender Qizcha Stream Room (ranglar suratdan: halqa chiroqning moviy nuri va monitor binafshasi) ===== */
+/* ===== Ender Stream Room (ranglar suratdan: halqa chiroqning moviy nuri va monitor binafshasi) ===== */
 :root{--ring:#36d3ff;--monitor:#b04dff}
 .stream-room{margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);grid-template-areas:"copy photo" "btn photo";grid-template-rows:1fr auto;column-gap:clamp(24px,5vw,72px);row-gap:20px;align-items:end;padding:clamp(22px,4vw,48px);border-radius:24px;border:1px solid #5b3a86;background:radial-gradient(ellipse at 88% 18%,#36d3ff22,transparent 55%),radial-gradient(ellipse at 70% 90%,#b04dff33,transparent 60%),linear-gradient(135deg,#1c0f2cf0,#0f0818ee);box-shadow:0 20px 60px #05020bcc}
 .room-copy{grid-area:copy;align-self:end}
@@ -463,3 +463,38 @@ body>footer .socials a[href*="steamcommunity"]:hover i{box-shadow:0 0 0 2px #fff
 @keyframes room-breathe{0%,100%{filter:saturate(1.05) brightness(1)}50%{filter:saturate(1.25) brightness(1.08)}}
 .room-live{animation:live-glow 2s ease-in-out infinite}
 @keyframes live-glow{0%,100%{box-shadow:0 0 0 0 #ff3d7f00}50%{box-shadow:0 0 18px 2px #ff3d7f55}}
+
+/* ===== TBT OWNER belgisi ===== */
+@property --tbt-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.tbt-badge{position:relative;display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 9px;border-radius:999px;font-weight:900;letter-spacing:.14em;font-size:.86rem;line-height:1;background:linear-gradient(#1a0e27,#1a0e27) padding-box,conic-gradient(from var(--tbt-a),#ffd36b,#ff8a3d,#ff5fae,#b04dff,#36d3ff,#ffd36b) border-box;border:2px solid transparent;box-shadow:0 0 22px #ffb23c40,0 0 40px #b04dff2e;animation:tbt-spin 5s linear infinite;isolation:isolate;margin-bottom:6px}
+.tbt-badge svg{width:22px;height:22px;filter:drop-shadow(0 0 6px #ffc93caa);animation:tbt-crown 2.4s ease-in-out infinite}
+.tbt-badge b{background:linear-gradient(90deg,#fff1a8,#ffc93c,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tbt-badge em{font-style:normal;background:linear-gradient(90deg,#ff8fdc,#c77dff 50%,#7fe3ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tbt-flow 3s linear infinite}
+@keyframes tbt-spin{to{--tbt-a:360deg}}
+@keyframes tbt-crown{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-2px) rotate(4deg)}}
+@keyframes tbt-flow{to{background-position:-200% 0}}
+
+/* ===== Ender haqida ===== */
+.about-rich{align-items:start}
+.about-body{display:grid;gap:16px;justify-items:start}
+.about-body h2{margin:0}
+.about-lead{font-size:1.12rem;line-height:1.6;color:#f3e6fc;max-width:68ch}
+.about-body>p{margin:0;line-height:1.65;color:#dcc8ea;max-width:72ch}
+.about-body q{color:#ffd0f0;font-weight:700}
+.about-stats{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;max-width:640px}
+.about-stats li{display:grid;gap:4px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#2c1842,#1a0e27);border:1px solid #6d4592aa;box-shadow:inset 0 1px 0 #ffffff14}
+.about-stats b{font-size:1.45rem;font-weight:900;background:linear-gradient(100deg,#fff,#f2c4ff 50%,#9fe9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.about-stats span{font-size:.82rem;color:#bfa6d3}
+.about-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%}
+.about-card{padding:16px 18px;border-radius:18px;background:#160c22cc;border:1px solid #5d3a7899;transition:transform .3s,border-color .3s,box-shadow .3s}
+.about-card:hover{transform:translateY(-3px);border-color:#b583e0;box-shadow:0 12px 30px #05020b99,0 0 20px #b06bff33}
+.about-card h3{display:flex;align-items:center;gap:8px;font-size:1.05rem;margin:0 0 10px}
+.about-card ul{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.about-card li{position:relative;padding-left:20px;color:#e8d8f4}
+.about-card li:before{content:'';position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:2px;background:linear-gradient(135deg,#ff8fdc,#9b4dff);box-shadow:0 0 8px #c77dff}
+.about-highlight{display:flex;gap:14px;align-items:flex-start;width:100%;padding:16px 18px;border-radius:18px;background:linear-gradient(120deg,#ffc93c1f,#b04dff26 55%,#36d3ff1a);border:1px solid #ffc93c55}
+.about-highlight>i{font-style:normal;font-size:1.8rem;line-height:1}
+.about-highlight p{margin:0;line-height:1.6;color:#f6eafc}
+.about-highlight b{color:#ffe08a}
+@media(max-width:700px){.about-stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.about-stats li{padding:10px}.about-stats b{font-size:1.05rem}.about-grid{grid-template-columns:1fr}.about-body{justify-items:stretch}.tbt-badge{justify-self:start}}
+@media(max-width:400px){.about-stats{grid-template-columns:1fr}}
